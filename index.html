@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRONOGRID // Pomodoro Terminal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="focus">
+
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-blob blob-a" aria-hidden="true"></div>
+  <div class="bg-blob blob-b" aria-hidden="true"></div>
+  <div class="bg-scanline" aria-hidden="true"></div>
+
+  <main class="terminal">
+
+    <header class="terminal__header">
+      <div class="brand">
+        <span class="brand__mark">◈</span>
+        <div class="brand__text">
+          <h1>CHRONOGRID</h1>
+          <p class="brand__sub">Pomodoro Study Terminal <span class="dot">•</span> v2.1</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel" title="Configure session lengths">
+        <svg viewBox="0 0 24 24" class="gear" aria-hidden="true">
+          <path d="M12 8a4 4 0 100 8 4 4 0 000-8zM3 12h2M19 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="sr-only">Settings</span>
+      </button>
+    </header>
+
+    <!-- Mode selection -->
+    <nav class="mode-select" role="tablist" aria-label="Session mode">
+      <button class="mode-btn is-active" data-mode-btn="focus" role="tab" aria-selected="true" type="button">
+        <span class="mode-btn__label">Focus</span>
+      </button>
+      <button class="mode-btn" data-mode-btn="short" role="tab" aria-selected="false" type="button">
+        <span class="mode-btn__label">Short Break</span>
+      </button>
+      <button class="mode-btn" data-mode-btn="long" role="tab" aria-selected="false" type="button">
+        <span class="mode-btn__label">Long Break</span>
+      </button>
+    </nav>
+
+    <!-- Settings / session customizer -->
+    <section class="settings" id="settingsPanel" aria-label="Session duration settings" hidden>
+      <div class="settings__grid">
+        <label class="settings__field">
+          <span>Focus (min)</span>
+          <input type="number" id="inputFocus" min="1" max="180" value="25" inputmode="numeric">
+        </label>
+        <label class="settings__field">
+          <span>Short Break (min)</span>
+          <input type="number" id="inputShort" min="1" max="60" value="5" inputmode="numeric">
+        </label>
+        <label class="settings__field">
+          <span>Long Break (min)</span>
+          <input type="number" id="inputLong" min="1" max="90" value="15" inputmode="numeric">
+        </label>
+        <label class="settings__field">
+          <span>Cycles / Round</span>
+          <input type="number" id="inputCycles" min="2" max="8" value="4" inputmode="numeric">
+        </label>
+      </div>
+      <button class="btn btn--ghost btn--small" id="applySettings" type="button">Apply Configuration</button>
+    </section>
+
+    <!-- Timer + progress ring -->
+    <section class="clock" aria-label="Countdown timer">
+      <svg class="clock__ring" viewBox="0 0 320 320" aria-hidden="true">
+        <circle class="ring-track" cx="160" cy="160" r="140"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="140"></circle>
+      </svg>
+
+      <div class="clock__face">
+        <span class="clock__status" id="statusLabel">Focus Session</span>
+        <time class="clock__time" id="timeDisplay">25:00</time>
+        <span class="clock__round" id="roundLabel">Round 1 / 4</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn--primary" id="startPauseBtn" type="button">
+        <span id="startPauseLabel">Initiate</span>
+      </button>
+      <button class="btn btn--ghost" id="skipBtn" type="button">Skip</button>
+      <button class="btn btn--ghost" id="resetBtn" type="button">Reset</button>
+    </div>
+
+    <!-- Metric tracker -->
+    <section class="metrics" aria-label="Session metrics">
+      <div class="metrics__row">
+        <div class="metric">
+          <span class="metric__label">Cycles Completed</span>
+          <span class="metric__value" id="metricCycles">0/4</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Total Focus Time</span>
+          <span class="metric__value" id="metricFocusTime">00h 00m</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">System Efficiency</span>
+          <span class="metric__value" id="metricEfficiency">100%</span>
+        </div>
+      </div>
+      <div class="metrics__bar" aria-hidden="true">
+        <div class="metrics__bar-fill" id="efficiencyBar"></div>
+      </div>
+    </section>
+
+    <!-- Status log -->
+    <section class="log" aria-label="Session log">
+      <div class="log__header">
+        <span>Session Log</span>
+        <span class="log__pulse" id="logPulse"></span>
+      </div>
+      <ul class="log__list" id="logList">
+        <li class="log__entry"><span class="log__time">--:--</span> System initialized. Awaiting input.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
